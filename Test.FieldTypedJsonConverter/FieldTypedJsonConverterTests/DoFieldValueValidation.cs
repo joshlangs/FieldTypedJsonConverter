@@ -1,4 +1,4 @@
-﻿namespace FieldTypedJsonConverter.Tests.FieldTypedJsonConverterTests;
+﻿namespace Test.FieldTypedJsonConverter.FieldTypedJsonConverterTests;
 class DoFieldValueValidation
 {
     readonly FieldTypedJsonConverter<TestBase> Converter = new("Type");

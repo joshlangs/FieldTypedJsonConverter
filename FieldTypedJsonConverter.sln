@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36414.22
+# Visual Studio Version 18
+VisualStudioVersion = 18.10.12224.181 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
 	ProjectSection(SolutionItems) = preProject
@@ -13,7 +13,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FieldTypedJsonConverter", "FieldTypedJsonConverter\FieldTypedJsonConverter.csproj", "{08C2BF02-F8D9-4A19-B4EC-98885B479F11}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FieldTypedJsonConverter.Tests", "FieldTypedJsonConverter.Tests\FieldTypedJsonConverter.Tests.csproj", "{C835AFF4-83DA-4FFF-AF47-C94BE2C371A8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test.FieldTypedJsonConverter", "Test.FieldTypedJsonConverter\Test.FieldTypedJsonConverter.csproj", "{BB504E86-B8B6-46A0-8DC4-0F28E4A6AF3F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -25,10 +25,10 @@ Global
 		{08C2BF02-F8D9-4A19-B4EC-98885B479F11}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{08C2BF02-F8D9-4A19-B4EC-98885B479F11}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{08C2BF02-F8D9-4A19-B4EC-98885B479F11}.Release|Any CPU.Build.0 = Release|Any CPU
-		{C835AFF4-83DA-4FFF-AF47-C94BE2C371A8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{C835AFF4-83DA-4FFF-AF47-C94BE2C371A8}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{C835AFF4-83DA-4FFF-AF47-C94BE2C371A8}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{C835AFF4-83DA-4FFF-AF47-C94BE2C371A8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BB504E86-B8B6-46A0-8DC4-0F28E4A6AF3F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BB504E86-B8B6-46A0-8DC4-0F28E4A6AF3F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BB504E86-B8B6-46A0-8DC4-0F28E4A6AF3F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BB504E86-B8B6-46A0-8DC4-0F28E4A6AF3F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

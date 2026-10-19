@@ -1,8 +1,8 @@
-﻿namespace FieldTypedJsonConverter.Tests;
+﻿namespace Test.FieldTypedJsonConverter;
 
 abstract class TestBase
 {
-    public required string Type { get; init; }    
+    public required string Type { get; init; }
     public bool Meow { get; set; }
 }
 class NonAbstractTestBase
@@ -23,6 +23,6 @@ class Derived3 : Derived2
 {
     public string? Something3 { get; init; }
 }
-abstract class AbstractDerived: Derived2
+abstract class AbstractDerived : Derived2
 {
 }

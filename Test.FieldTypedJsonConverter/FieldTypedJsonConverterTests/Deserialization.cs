@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
 
-namespace FieldTypedJsonConverter.Tests.FieldTypedJsonConverterTests;
+namespace Test.FieldTypedJsonConverter.FieldTypedJsonConverterTests;
 class Deserialization
 {
     readonly FieldTypedJsonConverter<TestBase> Converter = new("Type");

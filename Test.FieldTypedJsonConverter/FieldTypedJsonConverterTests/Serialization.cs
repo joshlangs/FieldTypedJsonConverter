@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
 
-namespace FieldTypedJsonConverter.Tests.FieldTypedJsonConverterTests;
+namespace Test.FieldTypedJsonConverter.FieldTypedJsonConverterTests;
 class Serialization
 {
     readonly FieldTypedJsonConverter<TestBase> Converter = new("Type");
@@ -23,7 +23,7 @@ class Serialization
         var x2 = JsonSerializer.Deserialize<TestBase>(json, Options)!;
         var d = (x2 as Derived1)!;
 
-        await Assert.That(d).IsTypeOf(x.GetType());
+        await Assert.That(d).IsOfType(x.GetType());
         await Assert.That(d.Type).IsEqualTo(x.Type);
         await Assert.That(d.Meow).IsEqualTo(x.Meow);
         await Assert.That(d.Something1).IsEqualTo(x.Something1);
@@ -38,7 +38,7 @@ class Serialization
         var x2 = JsonSerializer.Deserialize<TestBase>(json, Options)!;
         var d = (x2 as Derived2)!;
 
-        await Assert.That(d).IsTypeOf(x.GetType());
+        await Assert.That(d).IsOfType(x.GetType());
         await Assert.That(d.Type).IsEqualTo(x.Type);
         await Assert.That(d.Meow).IsEqualTo(x.Meow);
         await Assert.That(d.Something2).IsEqualTo(x.Something2);
@@ -53,7 +53,7 @@ class Serialization
         var x2 = JsonSerializer.Deserialize<TestBase>(json, Options)!;
         var d = (x2 as Derived3)!;
 
-        await Assert.That(d).IsTypeOf(x.GetType());
+        await Assert.That(d).IsOfType(x.GetType());
         await Assert.That(d.Type).IsEqualTo(x.Type);
         await Assert.That(d.Meow).IsEqualTo(x.Meow);
         await Assert.That(d.Something2).IsEqualTo(x.Something2);
@@ -69,7 +69,7 @@ class Serialization
         var x2 = JsonSerializer.Deserialize<TestBase>(json, Options)!;
         var d = (x2 as Derived1)!;
 
-        await Assert.That(d).IsTypeOf(x.GetType());
+        await Assert.That(d).IsOfType(x.GetType());
         await Assert.That(d.Type).IsEqualTo(x.Type);
         await Assert.That(d.Meow).IsEqualTo(x.Meow);
         await Assert.That(d.Something1).IsEqualTo(x.Something1);
@@ -84,7 +84,7 @@ class Serialization
         var x2 = JsonSerializer.Deserialize<TestBase>(json, Options)!;
         var d = (x2 as Derived2)!;
 
-        await Assert.That(d).IsTypeOf(x.GetType());
+        await Assert.That(d).IsOfType(x.GetType());
         await Assert.That(d.Type).IsEqualTo(x.Type);
         await Assert.That(d.Meow).IsEqualTo(x.Meow);
         await Assert.That(d.Something2).IsEqualTo(x.Something2);
@@ -99,7 +99,7 @@ class Serialization
         var x2 = JsonSerializer.Deserialize<TestBase>(json, Options)!;
         var d = (x2 as Derived3)!;
 
-        await Assert.That(d).IsTypeOf(x.GetType());
+        await Assert.That(d).IsOfType(x.GetType());
         await Assert.That(d.Type).IsEqualTo(x.Type);
         await Assert.That(d.Meow).IsEqualTo(x.Meow);
         await Assert.That(d.Something2).IsEqualTo(x.Something2);
@@ -117,7 +117,7 @@ class Serialization
         var x2 = JsonSerializer.Deserialize<TestBase>(json, Options)!;
         var d = (x2 as Derived1)!;
 
-        await Assert.That(d).IsTypeOf(x.GetType());
+        await Assert.That(d).IsOfType(x.GetType());
         await Assert.That(d.Type).IsEqualTo(x.Type);
         await Assert.That(d.Meow).IsEqualTo(x.Meow);
         await Assert.That(d.Something1).IsEqualTo(x.Something1);
@@ -133,7 +133,7 @@ class Serialization
         var x2 = JsonSerializer.Deserialize<TestBase>(json, Options)!;
         var d = (x2 as Derived2)!;
 
-        await Assert.That(d).IsTypeOf(x.GetType());
+        await Assert.That(d).IsOfType(x.GetType());
         await Assert.That(d.Type).IsEqualTo(x.Type);
         await Assert.That(d.Meow).IsEqualTo(x.Meow);
         await Assert.That(d.Something2).IsEqualTo(x.Something2);
@@ -149,7 +149,7 @@ class Serialization
         var x2 = JsonSerializer.Deserialize<TestBase>(json, Options)!;
         var d = (x2 as Derived3)!;
 
-        await Assert.That(d).IsTypeOf(x.GetType());
+        await Assert.That(d).IsOfType(x.GetType());
         await Assert.That(d.Type).IsEqualTo(x.Type);
         await Assert.That(d.Meow).IsEqualTo(x.Meow);
         await Assert.That(d.Something2).IsEqualTo(x.Something2);
