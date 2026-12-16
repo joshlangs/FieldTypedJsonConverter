@@ -130,6 +130,7 @@ public class FieldTypedJsonConverter<TBase> : JsonConverter<TBase> where TBase :
         var clone = reader;
         var found = false;
         string? type = null;
+        JsonTokenType tokenType = JsonTokenType.None;
         while (clone.Read())
         {
             if (clone.TokenType == JsonTokenType.PropertyName)
@@ -142,9 +143,10 @@ public class FieldTypedJsonConverter<TBase> : JsonConverter<TBase> where TBase :
                     }
                     found = true;
                     clone.Read();
-                    type = clone.TokenType == JsonTokenType.String ? clone.GetString() : null;
+                    tokenType = clone.TokenType;
+                    type = tokenType == JsonTokenType.String ? clone.GetString() : null;
                 }
-                else if (!clone.TrySkip())
+                if (!clone.TrySkip())
                 {
                     throw new InvalidOperationException("Incomplete JSON");
                 }
@@ -160,7 +162,7 @@ public class FieldTypedJsonConverter<TBase> : JsonConverter<TBase> where TBase :
             {
                 if (FallbackType is null)
                 {
-                    throw new NotSupportedException($"Unknown field value {FieldName}={(clone.TokenType != JsonTokenType.String ? "[not a string]" : type is null ? "null" : $"'{type}'")}");
+                    throw new NotSupportedException($"Unknown field value {FieldName}={(tokenType != JsonTokenType.String ? "[not a string]" : type is null ? "null" : $"'{type}'")}");
                 }
             }
             else
