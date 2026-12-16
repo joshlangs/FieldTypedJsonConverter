@@ -128,25 +128,23 @@ public class FieldTypedJsonConverter<TBase> : JsonConverter<TBase> where TBase :
     public override TBase? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         var clone = reader;
+        var found = false;
+        string? type = null;
         while (clone.Read())
         {
             if (clone.TokenType == JsonTokenType.PropertyName)
             {
                 if (clone.ValueTextEquals(FieldBytes))
                 {
-                    clone.Read();
-                    var type = clone.TokenType == JsonTokenType.String ? clone.GetString() : null;
-                    if (type is null || !ValueToType.TryGetValue(type, out var t))
+                    if (found)
                     {
-                        if (FallbackType is not null)
-                        {
-                            break;
-                        }
-                        throw new NotSupportedException($"Unknown field value {FieldName}={(clone.TokenType != JsonTokenType.String ? "[not a string]" : type is null ? "null" : $"'{type}'")}");
+                        throw new FormatException($"Multiple values provided for {FieldName}");
                     }
-                    return JsonSerializer.Deserialize(ref reader, t, options) as TBase ?? throw new NotSupportedException($"Object with field value {FieldName}={type} deserialized as null");
+                    found = true;
+                    clone.Read();
+                    type = clone.TokenType == JsonTokenType.String ? clone.GetString() : null;
                 }
-                if (!clone.TrySkip())
+                else if (!clone.TrySkip())
                 {
                     throw new InvalidOperationException("Incomplete JSON");
                 }
@@ -154,6 +152,20 @@ public class FieldTypedJsonConverter<TBase> : JsonConverter<TBase> where TBase :
             else if (clone.TokenType == JsonTokenType.EndObject)
             {
                 break;
+            }
+        }
+        if (found)
+        {
+            if (type is null || !ValueToType.TryGetValue(type, out var t))
+            {
+                if (FallbackType is null)
+                {
+                    throw new NotSupportedException($"Unknown field value {FieldName}={(clone.TokenType != JsonTokenType.String ? "[not a string]" : type is null ? "null" : $"'{type}'")}");
+                }
+            }
+            else
+            {
+                return JsonSerializer.Deserialize(ref reader, t, options) as TBase ?? throw new NotSupportedException($"Object with field value {FieldName}={type} deserialized as null");
             }
         }
         if (FallbackType is not null)

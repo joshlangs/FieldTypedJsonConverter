@@ -128,4 +128,10 @@ class Deserialization
 
         await Assert.That(result!.Count).IsEqualTo(5000);
     }
+
+    [Test]
+    public async Task Converter_ThrowsOnMultipleTypes()
+    {
+        await Assert.That(() => JsonSerializer.Deserialize<TestBase>("{\"Type\":\"Test1\",\"Type\":\"Test1\"}", Options)).Throws<FormatException>();
+    }
 }
