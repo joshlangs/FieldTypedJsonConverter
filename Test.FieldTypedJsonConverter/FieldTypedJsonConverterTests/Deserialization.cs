@@ -1,6 +1,8 @@
-﻿using System.Text.Json;
+﻿using System.Text;
+using System.Text.Json;
 
 namespace Test.FieldTypedJsonConverter.FieldTypedJsonConverterTests;
+
 class Deserialization
 {
     readonly FieldTypedJsonConverter<TestBase> Converter = new("Type");
@@ -108,5 +110,22 @@ class Deserialization
         await Assert.That(x).IsTypeOf<Derived1>();
         await Assert.That(x.Type).IsEqualTo("Test3");
         await Assert.That(x.Meow).IsEqualTo(meow);
+    }
+
+    [Test]
+    public async Task Converter_ReadsArrayLargerThanOneBuffer()
+    {
+        var converter = new FieldTypedJsonConverter<TestBase>("Type");
+        converter.Map("Test1", typeof(Derived1));
+        var options = new JsonSerializerOptions();
+        options.Converters.Add(converter);
+
+        // "Meow" comes before "Type", so the converter has to skip it
+        var items = Enumerable.Repeat("""{"Meow":true,"Type":"Test1"}""", 5000);
+        var json = Encoding.UTF8.GetBytes($"[{string.Join(",", items)}]");
+
+        var result = await JsonSerializer.DeserializeAsync<List<TestBase>>(new MemoryStream(json), options);
+
+        await Assert.That(result!.Count).IsEqualTo(5000);
     }
 }

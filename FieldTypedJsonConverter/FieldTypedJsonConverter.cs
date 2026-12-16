@@ -146,7 +146,10 @@ public class FieldTypedJsonConverter<TBase> : JsonConverter<TBase> where TBase :
                     }
                     return JsonSerializer.Deserialize(ref reader, t, options) as TBase ?? throw new NotSupportedException($"Object with field value {FieldName}={type} deserialized as null");
                 }
-                clone.Skip();
+                if (!clone.TrySkip())
+                {
+                    throw new NotImplementedException();
+                }
             }
             else if (clone.TokenType == JsonTokenType.EndObject)
             {
