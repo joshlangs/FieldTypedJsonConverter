@@ -162,7 +162,7 @@ public class FieldTypedJsonConverter<TBase> : JsonConverter<TBase> where TBase :
             {
                 if (FallbackType is null)
                 {
-                    throw new NotSupportedException($"Unknown field value {FieldName}={(tokenType != JsonTokenType.String ? "[not a string]" : type is null ? "null" : $"'{type}'")}");
+                    throw new NotSupportedException($"Unknown field value {FieldName}={(tokenType != JsonTokenType.String && tokenType != JsonTokenType.Null ? "[not a string]" : type is null ? "null" : $"'{type}'")}");
                 }
             }
             else
