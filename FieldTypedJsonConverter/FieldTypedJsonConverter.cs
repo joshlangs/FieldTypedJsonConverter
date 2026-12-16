@@ -148,7 +148,7 @@ public class FieldTypedJsonConverter<TBase> : JsonConverter<TBase> where TBase :
                 }
                 if (!clone.TrySkip())
                 {
-                    throw new NotImplementedException();
+                    throw new InvalidOperationException("Incomplete JSON");
                 }
             }
             else if (clone.TokenType == JsonTokenType.EndObject)
