@@ -107,14 +107,15 @@ class PingPongConverter : FieldTypedJsonConverter<MessageBase>
 {
     public PingPongConverter() : base("MessageType")
     {
-        Map("Ping", typeof(PingMessage));
-        Map("Pong", typeof(PongMessage));
+        Map("ping", typeof(PingMessage));
+        Map("pong", typeof(PongMessage));
     }
 }
 
 [JsonSourceGenerationOptions(Converters = [typeof(PingPongConverter)])]
 [JsonSerializable(typeof(PingMessage))]
 [JsonSerializable(typeof(PongMessage))]
+[JsonSerializable(typeof(MessageBase))]
 partial class PingPongGenContext : JsonSerializerContext { }
 ```
 

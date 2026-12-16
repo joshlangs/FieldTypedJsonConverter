@@ -15,7 +15,9 @@ public class FieldTypedJsonConverter<TBase> : JsonConverter<TBase> where TBase :
     Func<TBase, string?>? GetFieldValue;
     public bool IsValidatingFieldValue => GetFieldValue is not null;
 
+    /// <param name="fieldName">Field name is always case-sensitive</param>
     public FieldTypedJsonConverter(string fieldName) : this(fieldName, null) { }
+    /// <param name="fieldName">Field name is always case-sensitive</param>
     public FieldTypedJsonConverter(string fieldName, Func<TBase, string?>? getFieldValue)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(fieldName);
@@ -140,7 +142,7 @@ public class FieldTypedJsonConverter<TBase> : JsonConverter<TBase> where TBase :
                         {
                             break;
                         }
-                        throw new NotSupportedException($"Unknown field value {FieldName}={(type is null ? "null" : $"'{type}'")}");
+                        throw new NotSupportedException($"Unknown field value {FieldName}={(clone.TokenType != JsonTokenType.String ? "[not a string]" : type is null ? "null" : $"'{type}'")}");
                     }
                     return JsonSerializer.Deserialize(ref reader, t, options) as TBase ?? throw new NotSupportedException($"Object with field value {FieldName}={type} deserialized as null");
                 }
