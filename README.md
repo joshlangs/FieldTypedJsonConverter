@@ -35,7 +35,7 @@ converter.Map("pong", typeof(PongMessage));
 Add the converter to your `JsonSerializerOptions`.
 
 ```
-var options = new JsonSerializationOptions();
+var options = new JsonSerializerOptions();
 options.Converters.Add(converter);
 ```
 

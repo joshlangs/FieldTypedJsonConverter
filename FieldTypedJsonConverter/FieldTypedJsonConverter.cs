@@ -133,7 +133,7 @@ public class FieldTypedJsonConverter<TBase> : JsonConverter<TBase> where TBase :
                 if (clone.ValueTextEquals(FieldBytes))
                 {
                     clone.Read();
-                    var type = clone.GetString();
+                    var type = clone.TokenType == JsonTokenType.String ? clone.GetString() : null;
                     if (type is null || !ValueToType.TryGetValue(type, out var t))
                     {
                         if (FallbackType is not null)
@@ -145,6 +145,10 @@ public class FieldTypedJsonConverter<TBase> : JsonConverter<TBase> where TBase :
                     return JsonSerializer.Deserialize(ref reader, t, options) as TBase ?? throw new NotSupportedException($"Object with field value {FieldName}={type} deserialized as null");
                 }
                 clone.Skip();
+            }
+            else if (clone.TokenType == JsonTokenType.EndObject)
+            {
+                break;
             }
         }
         if (FallbackType is not null)
